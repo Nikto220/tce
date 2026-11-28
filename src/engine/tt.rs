@@ -1,3 +1,5 @@
+use std::ops::Index;
+
 use super::board::Move;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -18,6 +20,7 @@ pub struct TTEntry {
 
 pub struct TranspositionTable {
     entries: Vec<Option<TTEntry>>,
+    used: usize,
 }
 
 impl TranspositionTable {
@@ -29,6 +32,7 @@ impl TranspositionTable {
 
         Self {
             entries: vec![None; count],
+            used: 0,
         }
     }
 
@@ -55,14 +59,30 @@ impl TranspositionTable {
         };
 
         if replace {
+            if self.entries[index].is_none() {
+                self.used += 1;
+            }
             self.entries[index] = Some(entry);
         }
     }
 
+    #[inline]
     pub fn clear(&mut self) {
         self.entries.fill(None);
+        self.used = 0;
     }
 
+    #[inline]
+    pub fn used(&self) -> usize {
+        self.used
+    }
+
+    #[inline]
+    pub fn hashfull(&self) -> i32 {
+        ((self.used as f32) / (self.entries.len() as f32) * 1000.0).round() as i32
+    }
+
+    #[inline]
     pub fn capacity(&self) -> usize {
         self.entries.len()
     }

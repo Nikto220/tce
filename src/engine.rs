@@ -165,8 +165,9 @@ impl Engine {
                 let mate_moves = (mate_ply + 1) / 2;
 
                 print!(
-                    "info depth {} score mate {} nodes {} nps {} time {} pv ",
+                    "info depth {} hashfull {} score mate {} nodes {} nps {} time {} pv ",
                     i + 1,
+                    self.tt.hashfull(),
                     mate_moves,
                     self.nodes,
                     nps,
@@ -183,8 +184,9 @@ impl Engine {
                 let mate_moves = (mate_ply + 1) / 2;
 
                 print!(
-                    "info depth {} score mate -{} nodes {} nps {} time {} pv ",
+                    "info depth {} hashfull {} score mate -{} nodes {} nps {} time {} pv ",
                     i + 1,
+                    self.tt.hashfull(),
                     mate_moves,
                     self.nodes,
                     nps,
@@ -198,8 +200,9 @@ impl Engine {
                 println!();
             } else {
                 print!(
-                    "info depth {} score cp {} nodes {} nps {} time {} pv ",
+                    "info depth {} hashfull {} score cp {} nodes {} nps {} time {} pv ",
                     i + 1,
+                    self.tt.hashfull(),
                     score,
                     self.nodes,
                     nps,
